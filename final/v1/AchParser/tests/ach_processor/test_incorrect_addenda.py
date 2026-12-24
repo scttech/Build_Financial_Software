@@ -4,6 +4,7 @@ from typing import Generator
 import pytest
 
 from final.v1.AchParser.ach_processor.ach_file_processor import AchFileProcessor
+from final.v1.AchParser.tests.sample_files import parse_as_ppd
 from final.v1.AchParser.tests.ach_processor.sql_utils import SqlUtils
 
 
@@ -28,7 +29,7 @@ def test_missing_addenda_records(parser):
 
     ach_files_id = SqlUtils.create_ach_file_record("sample.ach", "123456789")
 
-    parser.parse(ach_files_id, file_path)
+    parse_as_ppd(parser, ach_files_id, file_path)
     exceptions = SqlUtils.get_exceptions()
 
     assert (
@@ -49,7 +50,7 @@ def test_extra_addenda_records(setup_teardown_method, parser):
 
     ach_files_id = SqlUtils.create_ach_file_record("sample.ach", "123456789")
 
-    parser.parse(ach_files_id, file_path)
+    parse_as_ppd(parser, ach_files_id, file_path)
     exceptions = SqlUtils.get_exceptions()
 
     assert (

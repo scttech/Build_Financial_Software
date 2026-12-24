@@ -34,8 +34,8 @@ class BatchSearchSql:
     ) -> list[BatchSearchResponse]:
         with get_db_connection(row_factory=class_row(BatchSearchResponse)) as conn:
             sql = self.get_sql_selection_query()
-            sql += "WHERE abh.company_name ILIKE %s"
-            result = conn.execute(sql, [criteria])
+            sql += "WHERE abh.company_name ILIKE %s OR c.name ILIKE %s"
+            result = conn.execute(sql, [criteria, criteria])
             return result.fetchall()
 
     def _get_batches_using_company_id(self, criteria: str) -> list[BatchSearchResponse]:
@@ -52,18 +52,13 @@ class BatchSearchSql:
             sql = self.get_sql_selection_query()
             sql += "WHERE c.company_id = %s"
             result = conn.execute(sql, [criteria])
-            rows = result.fetchall()
-
-            if not rows:
-                raise KeyError(f"Record with id {criteria} not found")
-
-            return rows
+            return result.fetchall()
 
     def _get_batches_using_amount(self, criteria: str) -> list[BatchSearchResponse]:
         with get_db_connection(row_factory=class_row(BatchSearchResponse)) as conn:
             sql = self.get_sql_selection_query()
-            sql += "WHERE abcr.total_credit_entry_dollar_amount = %s"
-            sql += "   OR abcr.total_debit_entry_dollar_amount = %s"
+            sql += "WHERE abcd.total_credit_entry_dollar_amount = %s"
+            sql += "   OR abcd.total_debit_entry_dollar_amount = %s"
             result = conn.execute(sql, [criteria, criteria])
             return result.fetchall()
 
@@ -72,9 +67,8 @@ class BatchSearchSql:
     ) -> list[BatchSearchResponse]:
         with get_db_connection(row_factory=class_row(BatchSearchResponse)) as conn:
             sql = self.get_sql_selection_query()
-            sql += "WHERE aepd.amount BETWEEN %s AND %s"
-            sql += "WHERE abcr.total_credit_entry_dollar_amount BETWEEN %s AND %s"
-            sql += "   OR abcr.total_debit_entry_dollar_amount BETWEEN %s AND %s"
+            sql += "WHERE abcd.total_credit_entry_dollar_amount BETWEEN %s AND %s"
+            sql += "   OR abcd.total_debit_entry_dollar_amount BETWEEN %s AND %s"
             result = conn.execute(
                 sql, [begin_amount, end_amount, begin_amount, end_amount]
             )
@@ -84,7 +78,9 @@ class BatchSearchSql:
         amount_pattern = r"^\d+\.\d{2}$"
         multiple_amounts_pattern = r"(^\d+\.\d{2})\s+(\d+\.\d{2})$"
         company_id_pattern = r"^\d+$"
-        company_name_pattern = r"^[a-zA-Z1-9\s]+$"
+        uuid_pattern = (
+            r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        )
         if re.match(amount_pattern, criteria):
             return self._get_batches_using_amount(criteria)
         elif match := re.match(multiple_amounts_pattern, criteria):
@@ -92,7 +88,7 @@ class BatchSearchSql:
             return self._get_batches_using_amount_range(begin_amount, end_amount)
         elif re.match(company_id_pattern, criteria):
             return self._get_batches_using_company_id(criteria)
-        elif re.match(company_name_pattern, criteria):
-            return self._get_batches_using_company_name(criteria)
-        else:
+        elif re.match(uuid_pattern, criteria):
             return self._get_batches_using_company_uuid(criteria)
+        else:
+            return self._get_batches_using_company_name(criteria)

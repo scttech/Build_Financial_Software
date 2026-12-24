@@ -8,6 +8,7 @@ from starlette.testclient import TestClient
 
 from final.v1.AchParser.ach_processor.ach_file_processor import AchFileProcessor
 from final.v1.AchParser.app.main import app
+from final.v1.AchParser.tests.sample_files import parse_as_ppd
 from final.v1.AchParser.tests.ach_processor.sql_utils import SqlUtils
 
 client = TestClient(app)
@@ -48,7 +49,7 @@ def parse_the_given_file(ach_file):
     file_path = os.path.join(dir_path, "../data", ach_file)
     parser = AchFileProcessor()
     ach_files_id = SqlUtils.create_ach_file_record(ach_file, str(randint(1, 99999999)))
-    parser.parse(ach_files_id, file_path)
+    parse_as_ppd(parser, ach_files_id, file_path)
 
 
 @when("I request a list of files")

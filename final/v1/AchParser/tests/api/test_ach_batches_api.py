@@ -8,6 +8,7 @@ from starlette.testclient import TestClient
 
 from final.v1.AchParser.ach_processor.ach_file_processor import AchFileProcessor
 from final.v1.AchParser.app.main import app
+from final.v1.AchParser.tests.sample_files import parse_as_ppd
 from final.v1.AchParser.tests.ach_processor.sql_utils import SqlUtils
 
 
@@ -36,7 +37,7 @@ class TestAchBatchesApi:
         self.ach_files_id = SqlUtils.create_ach_file_record(
             ach_file, str(randint(1, 99999999))
         )
-        AchFileProcessor().parse(self.ach_files_id, absolute_path)
+        parse_as_ppd(AchFileProcessor(), self.ach_files_id, absolute_path)
 
     def test_get_batches_api(self):
         print(

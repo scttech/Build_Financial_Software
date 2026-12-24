@@ -432,33 +432,6 @@ class SqlUtils:
 
     @staticmethod
     def truncate_all() -> None:
-        """Truncate all tables."""
+        """Remove uploaded files and audit records, keeping the reference and company data."""
         with SqlUtils.get_db() as conn:
-            sql = """
-            DO $$
-            DECLARE
-                r RECORD;
-            BEGIN
-                -- Disable triggers and collect table names
-                FOR r IN SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE' AND table_name NOT IN ('ach_exception_codes', 'ach_recovery_options', 'bank_routing_numbers', 'sdn_list', 'sanctioned_countries')
-                LOOP
-                    EXECUTE 'ALTER TABLE ' || quote_ident(r.table_name) || ' DISABLE TRIGGER ALL';
-                END LOOP;
-
-                -- Truncate all tables
-                EXECUTE (
-                    SELECT 'TRUNCATE TABLE ' || string_agg(quote_ident(table_name), ', ') || ' CASCADE'
-                    FROM information_schema.tables
-                    WHERE table_schema = 'public'
-                    AND table_type = 'BASE TABLE'
-                    AND table_name NOT IN ('ach_exception_codes', 'ach_recovery_options', 'bank_routing_numbers', 'sdn_list', 'sanctioned_countries')                    
-                );
-
-                -- Re-enable triggers
-                FOR r IN SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE' AND table_name NOT IN ('ach_exception_codes', 'ach_recovery_options', 'bank_routing_numbers', 'sdn_list', 'sanctioned_countries')
-                LOOP
-                    EXECUTE 'ALTER TABLE ' || quote_ident(r.table_name) || ' ENABLE TRIGGER ALL';
-                END LOOP;
-            END $$;
-            """
-            conn.execute(sql)
+            conn.execute("TRUNCATE ach_files, audit_log CASCADE")

@@ -4,6 +4,7 @@ from typing import Generator
 import pytest
 
 from final.v1.AchParser.ach_processor.ach_file_processor import AchFileProcessor
+from final.v1.AchParser.tests.sample_files import parse_as_ppd
 from final.v1.AchParser.tests.ach_processor.sql_utils import SqlUtils
 
 
@@ -27,7 +28,7 @@ def test_good_file(parser):
 
     ach_file_id = SqlUtils.create_ach_file_record("sample.ach", "123456789")
 
-    parser.parse(ach_file_id, file_path)
+    parse_as_ppd(parser, ach_file_id, file_path)
     exceptions = SqlUtils.get_exceptions()
 
     with SqlUtils.get_db() as conn:
@@ -68,7 +69,7 @@ def test_file_with_invalid_length(parser):
 
     ach_file_id = SqlUtils.create_ach_file_record("sample.ach", "123456789")
 
-    parser.parse(ach_file_id, file_path)
+    parse_as_ppd(parser, ach_file_id, file_path)
     exceptions = SqlUtils.get_exceptions()
 
     assert (

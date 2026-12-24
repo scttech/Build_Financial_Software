@@ -1,18 +1,7 @@
-from pathlib import Path
 
 import pytest
-from testcontainers.compose import DockerCompose
 
 from final.v1.AchParser.app.companies.companies_sql import CompaniesSql
-
-
-@pytest.fixture(scope="module")
-def docker_compose():
-    absolute_path = Path("../../docker").resolve()
-    with DockerCompose(absolute_path, build=True, services=["postgres"]) as compose:
-        compose.start()
-        yield compose
-        compose.stop()
 
 
 class TestCompaniesSql:
@@ -21,11 +10,11 @@ class TestCompaniesSql:
     def sql(self):
         return CompaniesSql()
 
-    def test_get_companies(self, docker_compose, sql):
+    def test_get_companies(self, sql):
         result = sql.get_all_companies()
         assert len(result) == 10
 
-    def test_get_single_company(self, docker_compose, sql):
+    def test_get_single_company(self, sql):
         result_all = sql.get_all_companies()
         assert len(result_all) == 10
         result_single = sql.get_company_by_id(result_all[0].company_id)

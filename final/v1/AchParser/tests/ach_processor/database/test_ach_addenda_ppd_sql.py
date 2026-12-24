@@ -33,7 +33,7 @@ class TestAchAddendaPpdSql:
         sql.insert_record(ach_addenda_ppd_record)
         retrieved_record = sql.get_record(ach_records_type_7_id)
         assert (
-            SqlUtils.get_row_count_of_1("ach_addenda_ppd_records") is True
+            SqlUtils.get_row_count_of_1("ach_ppd_addenda_details") is True
         ), "Expected 1 record"
         assert (
             retrieved_record.dict() == ach_addenda_ppd_record.dict()

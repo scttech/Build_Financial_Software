@@ -15,4 +15,4 @@ class AchBatchHeaderSchema(BaseModel):
     settlement_date: str
     originator_status_code: str
     originating_dfi_identification: str
-    batch_number: str
+    batch_number: int

@@ -1,7 +1,5 @@
-from pathlib import Path
 
 import pytest
-from testcontainers.compose import DockerCompose
 
 from final.v1.AchParser.common.database.files.expected_files_sql import (
     ExpectedFilesSql,
@@ -11,23 +9,13 @@ from final.v1.AchParser.common.database.search.company_search_sql import (
 )
 
 
-@pytest.fixture(scope="module")
-def docker_compose():
-    absolute_path = Path("../../docker").resolve()
-    print(f"absolute_path: {absolute_path}")
-    with DockerCompose(absolute_path, build=True, services=["postgres"]) as compose:
-        compose.start()
-        yield compose
-        compose.stop()
-
-
 class TestExpectedFilesSql:
 
     @pytest.fixture()
     def sql(self):
         return ExpectedFilesSql()
 
-    def test_get_expected_files_for_company(self, docker_compose, sql):
+    def test_get_expected_files_for_company(self, sql):
         company_id = CompanySearchSql().get_companies("459876543").company_id
         assert company_id is not None
         results = sql.get_expected_files_for_company(company_id)

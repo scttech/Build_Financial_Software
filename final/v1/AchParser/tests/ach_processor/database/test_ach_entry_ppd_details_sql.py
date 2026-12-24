@@ -40,7 +40,7 @@ class TestAchEntryPpdDetailsSql:
         sql.insert_record(ach_entry_ppd_details_record)
         retrieved_record = sql.get_record(ach_records_type_6_id)
         assert (
-            SqlUtils.get_row_count_of_1("ach_entry_ppd_details") is True
+            SqlUtils.get_row_count_of_1("ach_ppd_entry_details") is True
         ), "Expected 1 record"
         assert (
             retrieved_record == ach_entry_ppd_details_record

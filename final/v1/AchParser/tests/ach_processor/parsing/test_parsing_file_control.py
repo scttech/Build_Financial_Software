@@ -9,7 +9,7 @@ from final.v1.AchParser.ach_processor.database.ach_file_control_sql import (
 )
 from final.v1.AchParser.tests.ach_processor.sql_utils import SqlUtils
 
-TABLE_NAME: str = "ach_file_control_records"
+TABLE_NAME: str = "ach_file_control_details"
 
 
 @pytest.fixture(autouse=True)

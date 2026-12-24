@@ -43,7 +43,7 @@ class TestAchBatchHeaderSql:
         sql.insert_record(ach_batch_control_record)
         retrieved_record = sql.get_record(ach_records_type_8_id)
         assert (
-            SqlUtils.get_row_count_of_1("ach_batch_control_records") is True
+            SqlUtils.get_row_count_of_1("ach_batch_control_details") is True
         ), "Expected 1 record"
         assert (
             retrieved_record.dict() == ach_batch_control_record.dict()

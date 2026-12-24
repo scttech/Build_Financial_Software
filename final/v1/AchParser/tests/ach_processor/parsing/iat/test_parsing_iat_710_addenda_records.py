@@ -11,7 +11,7 @@ from final.v1.AchParser.tests.ach_processor.sql_utils import SqlUtils
 
 class TestParsingIat710AddendaRecords:
 
-    TABLE_NAME: str = "ach_iat_addenda_710_records"
+    TABLE_NAME: str = "ach_iat_addenda_10_details"
 
     @pytest.fixture(autouse=True)
     def setup_teardown_method(self):

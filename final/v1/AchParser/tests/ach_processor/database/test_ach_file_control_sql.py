@@ -43,7 +43,7 @@ class TestAchFileControlSql:
         sql.insert_record(ach_file_control_record)
         retrieved_record = sql.get_record(ach_records_type_9_id)
         assert (
-            SqlUtils.get_row_count_of_1("ach_file_control_records") is True
+            SqlUtils.get_row_count_of_1("ach_file_control_details") is True
         ), "Expected 1 record"
         assert (
             retrieved_record == ach_file_control_record

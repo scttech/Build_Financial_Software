@@ -1,4 +1,5 @@
 'use client';
+import {useParams} from 'next/navigation';
 import * as React from 'react';
 import {useEffect, useState} from 'react';
 import {createTheme, ThemeProvider} from '@mui/material/styles';
@@ -16,7 +17,9 @@ import {IndustryType} from "@/app/interfaces/common/IndustryType";
 const defaultTheme = createTheme();
 
 
-export default function CompanyDetailsPage({params}: any) {
+export default function CompanyDetailsPage() {
+
+    const params = useParams<any>();
 
     const companyId: string | string[] = params.companyId;
     const [company, setCompany] = useState<Company | undefined>(undefined);

@@ -1,4 +1,5 @@
 'use client';
+import {useParams} from 'next/navigation';
 import * as React from 'react';
 import {createTheme, ThemeProvider} from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
@@ -35,7 +36,9 @@ function Copyright(props: any) {
 // TODO remove, this demo shouldn't need to reset the theme.
 const defaultTheme = createTheme();
 
-export default function CompanyDashboard({params}: any) {
+export default function CompanyDashboard() {
+
+    const params = useParams<any>();
 
     const companyId: string = params.companyId;
     const [company, setCompany] = useState<Company | undefined>(undefined);

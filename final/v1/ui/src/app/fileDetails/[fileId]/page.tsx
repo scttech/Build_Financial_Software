@@ -16,7 +16,7 @@ import {Accordion, AccordionDetails, AccordionSummary, Divider} from "@mui/mater
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import {formatCurrency} from "@/app/utils/CurrencyUtils";
 import Decimal from "decimal.js";
-import {useRouter} from "next/navigation";
+import {useParams, useRouter} from "next/navigation";
 import Exceptions from "@/app/components/ach/exceptions/Exceptions";
 import {AchExceptionsResponse} from "@/app/interfaces/AchExceptionsResponse";
 
@@ -72,7 +72,9 @@ function createAchCompanyBatchInfoRecords(response: AchBatchInfoResponse[]): Ach
 
 }
 
-export default function FileDetails({params}: any) {
+export default function FileDetails() {
+
+    const params = useParams<any>();
 
     const fileId: string | string[] = params.fileId;
     const [batches, setBatches] = useState<AchCompanyBatchInfo[]>([]);

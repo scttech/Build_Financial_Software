@@ -61,7 +61,7 @@ export default function Exceptions({exceptions}: Readonly<ExceptionsProps>) {
                 </IconButton>
             )},
         {field: 'file_name', headerName: 'Filename', width: 150},
-        {field: 'created_at', headerName: 'Date', width: 150, valueGetter: (params) => convertDateFormat(params.value)},
+        {field: 'created_at', headerName: 'Date', width: 150, valueGetter: (value: string) => convertDateFormat(value)},
         {field: 'record_number', headerName: 'Record Number', width: 150},
         {field: 'description', headerName: 'Description', width: 300},
     ];

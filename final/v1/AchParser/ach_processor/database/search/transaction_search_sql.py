@@ -22,7 +22,7 @@ class TransactionSearchSql:
            INNER JOIN ach_records_type_1 art1 USING ( ach_files_id )
            INNER JOIN ach_records_type_5 art5 USING ( ach_records_type_1_id )
            INNER JOIN ach_records_type_6 art6 USING ( ach_records_type_5_id )
-           INNER JOIN ach_entry_ppd_details aepd USING ( ach_records_type_6_id )        
+           INNER JOIN ach_ppd_entry_details aepd USING ( ach_records_type_6_id )        
         """
 
     def _get_transactions_using_individual_name(

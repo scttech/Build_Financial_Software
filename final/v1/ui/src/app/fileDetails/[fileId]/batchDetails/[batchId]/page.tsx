@@ -1,4 +1,5 @@
 'use client';
+import {useParams} from 'next/navigation';
 import * as React from 'react';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
@@ -41,7 +42,9 @@ export interface AchBatchEntriesResponse {
 }
 
 
-export default function BatchEntries({params}: any) {
+export default function BatchEntries() {
+
+    const params = useParams<any>();
 
     const fileId: string | string[] = params.fileId;
     const batchId: string | string[] = params.batchId;

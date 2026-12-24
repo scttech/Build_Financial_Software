@@ -40,8 +40,8 @@ export default function AuditRecords({records}: Readonly<AuditRecordsProps>) {
                     <InfoIcon />
                 </IconButton>
             )},
-        {field: 'created_at', headerName: 'Date', width: 150, valueGetter: (params) => convertDateFormat(params.value)},
-        {field: 'ip_address', headerName: 'IP Address', width: 150, valueGetter: (params) => stripSubnet(params.value)},
+        {field: 'created_at', headerName: 'Date', width: 150, valueGetter: (value: string) => convertDateFormat(value)},
+        {field: 'ip_address', headerName: 'IP Address', width: 150, valueGetter: (value: string) => stripSubnet(value)},
         {field: 'message', headerName: 'Audit Message', width: 300},
     ];
 

@@ -239,7 +239,7 @@ class AchFileProcessor:
 
                         if self.batch_type == "IAT":
                             self._parse_iat_addenda(
-                                ach_record_id, line, sequence_number
+                                ach_file_id, ach_record_id, line, sequence_number
                             )
                         elif self.batch_type == "PPD":
                             self._parse_addenda_ppd(ach_record_id, line)
@@ -323,11 +323,9 @@ class AchFileProcessor:
         else:
             self.expected_record_types = ["6", "8"]
 
-        if (
-            self.last_trace_number is None
-            or ach_entry_ppd_detail_record.trace_number > self.last_trace_number
-        ):
-            self.last_trace_number = ach_entry_ppd_detail_record.trace_number
+        trace_number = int(ach_entry_ppd_detail_record.trace_number)
+        if self.last_trace_number is None or trace_number > self.last_trace_number:
+            self.last_trace_number = trace_number
         else:
             self._add_exception(
                 AchExceptionSchema(
@@ -348,7 +346,11 @@ class AchFileProcessor:
         AchAddendaPpdSql().insert_record(addenda_ppd_record)
 
     def _parse_iat_addenda(
-        self, ach_records_type_7_id: UUID, line: str, sequence_number
+        self,
+        ach_file_id: UUID,
+        ach_records_type_7_id: UUID,
+        line: str,
+        sequence_number: int,
     ):
         addenda_type = line[1:3]
 
@@ -358,7 +360,7 @@ class AchFileProcessor:
             )
             self._add_exception(
                 AchExceptionSchema(
-                    ach_files_id=ach_records_type_7_id,
+                    ach_files_id=ach_file_id,
                     record_number=sequence_number,
                     exception_code=AchExceptions.UNEXPECTED_ADDENDA_TYPE.value,
                 )
@@ -382,7 +384,7 @@ class AchFileProcessor:
         else:
             self._add_exception(
                 AchExceptionSchema(
-                    ach_files_id=ach_records_type_7_id,
+                    ach_files_id=ach_file_id,
                     record_number=sequence_number,
                     exception_code=AchExceptions.INVALID_IAT_ADDENDA_TYPE.value,
                 )

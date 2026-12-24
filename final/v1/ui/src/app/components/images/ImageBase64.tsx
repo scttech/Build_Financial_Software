@@ -24,7 +24,7 @@ export default function ImageBase64({base64, alt = 'Image', width = '100%', maxW
     return (
         <Box
             component="img"
-            src={imageSource}
+            src={imageSource || undefined}
             alt={alt}
             sx={{
                 width: width,

@@ -9,8 +9,7 @@ import Typography from '@mui/material/Typography';
 import Container from '@mui/material/Container';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import {authenticate} from "@/app/lib/actions";
-import { useFormState } from 'react-dom';
-import { useLayoutEffect, useState} from "react";
+import {startTransition, useActionState, useLayoutEffect, useState} from "react";
 import {useRouter} from "next/navigation";
 import AlertMessage from "@/app/components/dialogs/AlertMessage";
 import Tooltip from "@mui/material/Tooltip";
@@ -34,7 +33,7 @@ function Copyright(props: any) {
 const defaultTheme = createTheme();
 
 export default function SignIn() {
-    const [errorMessage, dispatch] = useFormState(authenticate, undefined);
+    const [errorMessage, dispatch] = useActionState(authenticate, undefined);
     const [showErrorDialog, setShowErrorDialog] = useState<boolean>(false);
     const route = useRouter();
 
@@ -43,7 +42,7 @@ export default function SignIn() {
         event.preventDefault();
         const formData = new FormData(event.currentTarget);
 
-        dispatch(formData);
+        startTransition(() => dispatch(formData));
     };
 
     useLayoutEffect(() => {

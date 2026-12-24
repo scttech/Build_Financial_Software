@@ -34,7 +34,7 @@ def test_parse_batch_header():
         "settlement_date": "047",
         "originator_status_code": "1",
         "originating_dfi_identification": "0610000",
-        "batch_number": "0000001",
+        "batch_number": 1,
     }
 
     # Create an instance of AchFileProcessor

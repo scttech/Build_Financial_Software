@@ -15,7 +15,7 @@ class AchAddendaPpdSql:
         with get_db_connection() as conn:
             conn.execute(
                 """
-            INSERT INTO ach_addenda_ppd_records (ach_records_type_7_id, record_type_code, addenda_type_code,
+            INSERT INTO ach_ppd_addenda_details (ach_records_type_7_id, record_type_code, addenda_type_code,
             payment_related_information, addenda_sequence_number, entry_detail_sequence_number)
             VALUES (%(ach_records_type_7_id)s, %(record_type_code)s, %(addenda_type_code)s, %(payment_related_information)s,
             %(addenda_sequence_number)s, %(entry_detail_sequence_number)s)
@@ -28,7 +28,7 @@ class AchAddendaPpdSql:
         with get_db_connection(row_factory=class_row(AchAddendaPpdSchema)) as conn:
             result = conn.execute(
                 """
-                SELECT * FROM ach_addenda_ppd_records WHERE ach_records_type_7_id = %s
+                SELECT * FROM ach_ppd_addenda_details WHERE ach_records_type_7_id = %s
                 """,
                 [ach_records_id.hex],
             )
